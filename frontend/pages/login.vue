@@ -1,0 +1,48 @@
+<template>
+  <section
+    class="min-h-screen flex flex-col justify-between items-center bg-gradient-to-b from-gray-50 to-gray-100 transition-opacity duration-500"
+    :class="{ 'opacity-100': mounted, 'opacity-0': !mounted }"
+  >
+
+    <!-- Header con logo -->
+    <header class="mt-16 sm:mt-24 text-center space-y-4 px-4">
+      <img
+        src="../assets/images/Logonew_smart2.png"
+        alt="PriceTravel"
+        class="w-40 sm:w-56 md:w-64 mx-auto"
+      />
+      <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-700 tracking-wide leading-tight">
+        Acceso Página Acuerdos
+      </h1>
+    </header>
+
+    <!-- Formulario centrado -->
+    <main class="flex justify-center items-center w-full px-4 py-6 sm:py-8 md:py-10">
+      <LoginForm />
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full mt-auto">
+      <div class="relative">
+        <img
+          src="../assets/images/lineaPriceTravelNew.jpg"
+          alt="Decoración PriceTravel"
+          class="w-full h-8 sm:h-10 object-cover"
+        />
+        <p
+          class="absolute inset-0 flex items-center justify-center text-white text-xs sm:text-sm font-medium tracking-wide"
+        >
+          © 2025 PriceTravel, todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+  </section>
+</template>
+
+<script setup lang="ts">
+import LoginForm from '~/components/Auth/LoginForm.vue'
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
+</script>
